@@ -1,0 +1,176 @@
+{
+    "info": {
+        "name": "Hirenex - Baby List API",
+        "_postman_id": "b4b5c6d7-e8f9-4012-a1b2-c3d4e5f6a789",
+        "description": "Postman collection for Baby List CRUD API using Laravel Passport",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "List All Babies",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/babies",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "babies"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Create Baby",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "Baby John",
+                            "type": "text"
+                        },
+                        {
+                            "key": "gender",
+                            "value": "male",
+                            "type": "text"
+                        },
+                        {
+                            "key": "birth_date",
+                            "value": "2025-09-01",
+                            "type": "text"
+                        },
+                        {
+                            "key": "first_move",
+                            "value": "2025-07-01",
+                            "type": "text"
+                        },
+                        {
+                            "key": "first_heartbeat",
+                            "value": "2025-06-01",
+                            "type": "text"
+                        },
+                        {
+                            "key": "baby_serial",
+                            "value": "1",
+                            "type": "text"
+                        },
+                        {
+                            "key": "photo",
+                            "type": "file"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "{{base_url}}/babies",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "babies"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "View Baby",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/babies/1",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "babies",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Update Baby",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Updated Baby Name\",\n  \"gender\": \"female\",\n  \"baby_serial\": 2\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/babies/1",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "babies",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Delete Baby",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/babies/1",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "babies",
+                        "1"
+                    ]
+                }
+            }
+        }
+    ]
+}
